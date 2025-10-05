@@ -1,0 +1,30 @@
+name: CI/CD Pipeline - Model Testing
+
+on:
+  push:
+    branches:
+      - kernelridge
+
+jobs:
+  test_models:
+    runs-on: ubuntu-latest
+    steps:
+    
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Set up Python 3.12.2
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.12.2'
+        
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+
+    - name: Run Decision Tree Model (train.py)
+      run: python train.py
+      
+    - name: Run Kernel Ridge Model (train2.py)
+      run: python train2.py
